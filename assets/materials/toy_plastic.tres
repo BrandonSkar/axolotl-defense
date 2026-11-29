@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://assets/materials/outline_prop.tres" id="1_ah6sy"]
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="2_klxmp"]
+
+[resource]
+render_priority = 0
+next_pass = ExtResource("1_ah6sy")
+shader = ExtResource("2_klxmp")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/use_vertex_color = true
+shader_parameter/shade_color = Color(0.74, 0.66, 0.82, 1)
+shader_parameter/shade_threshold = null
+shader_parameter/shade_softness = null
+shader_parameter/rim_color = null
+shader_parameter/rim_strength = null
+shader_parameter/rim_power = null
+shader_parameter/gloss = null
+shader_parameter/gloss_size = null

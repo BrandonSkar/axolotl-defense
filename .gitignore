@@ -1,0 +1,9 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Web build (npm run build in web/) and its tooling
+web/site/
+web/node_modules/
+web/.wrangler/
+web/.dev.vars

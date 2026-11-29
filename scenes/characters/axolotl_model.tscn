@@ -1,0 +1,160 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/characters/axolotl_rig.gd" id="1_p7syl"]
+[ext_resource type="ArrayMesh" path="res://assets/models/axolotl/tail.res" id="2_1iquc"]
+[ext_resource type="ArrayMesh" path="res://assets/models/axolotl/leg.res" id="3_v8v7e"]
+[ext_resource type="ArrayMesh" path="res://assets/models/axolotl/torso.res" id="4_e2gf4"]
+[ext_resource type="ArrayMesh" path="res://assets/models/axolotl/arm.res" id="5_7plus"]
+[ext_resource type="ArrayMesh" path="res://assets/models/axolotl/hand.res" id="6_odme2"]
+[ext_resource type="ArrayMesh" path="res://assets/models/weapons/grenade.res" id="7_h7j54"]
+[ext_resource type="ArrayMesh" path="res://assets/models/axolotl/head.res" id="8_28i1n"]
+[ext_resource type="ArrayMesh" path="res://assets/models/axolotl/gill.res" id="9_6y53b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/axolotl/eye.res" id="10_5rifm"]
+[ext_resource type="ArrayMesh" path="res://assets/models/axolotl/eye_happy.res" id="11_0jvpb"]
+[ext_resource type="ArrayMesh" path="res://assets/models/axolotl/eye_wince_left.res" id="12_06ed7"]
+[ext_resource type="ArrayMesh" path="res://assets/models/axolotl/eye_wince_right.res" id="13_2h6d5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/axolotl/mouth_smile.res" id="14_ygek8"]
+[ext_resource type="ArrayMesh" path="res://assets/models/axolotl/mouth_open.res" id="15_ivn0o"]
+
+[node name="AxolotlModel" type="Node3D" unique_id=948634948]
+script = ExtResource("1_p7syl")
+
+[node name="Hips" type="Node3D" parent="." unique_id=174640191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+
+[node name="Tail" type="Node3D" parent="Hips" unique_id=1145539133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.1)
+
+[node name="Model" type="MeshInstance3D" parent="Hips/Tail" unique_id=87181345]
+mesh = ExtResource("2_1iquc")
+
+[node name="LegL" type="Node3D" parent="Hips" unique_id=562506182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0, 0)
+
+[node name="Model" type="MeshInstance3D" parent="Hips/LegL" unique_id=1037292306]
+mesh = ExtResource("3_v8v7e")
+
+[node name="LegR" type="Node3D" parent="Hips" unique_id=644916597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0, 0)
+
+[node name="Model" type="MeshInstance3D" parent="Hips/LegR" unique_id=238641567]
+mesh = ExtResource("3_v8v7e")
+
+[node name="Torso" type="MeshInstance3D" parent="Hips" unique_id=1979609894]
+mesh = ExtResource("4_e2gf4")
+
+[node name="ArmL" type="Node3D" parent="Hips" unique_id=1468262404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.168, 0.255, 0.02)
+
+[node name="Model" type="MeshInstance3D" parent="Hips/ArmL" unique_id=19905303]
+mesh = ExtResource("5_7plus")
+
+[node name="Hand" type="Node3D" parent="Hips/ArmL" unique_id=1683604099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+
+[node name="Model" type="MeshInstance3D" parent="Hips/ArmL/Hand" unique_id=636375104]
+mesh = ExtResource("6_odme2")
+
+[node name="HeldGrenade" type="MeshInstance3D" parent="Hips/ArmL/Hand" unique_id=1971444663]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.035, 0.035)
+visible = false
+mesh = ExtResource("7_h7j54")
+
+[node name="ArmR" type="Node3D" parent="Hips" unique_id=1179643940]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.168, 0.255, 0.02)
+
+[node name="Model" type="MeshInstance3D" parent="Hips/ArmR" unique_id=1613971206]
+mesh = ExtResource("5_7plus")
+
+[node name="Hand" type="Node3D" parent="Hips/ArmR" unique_id=1459412950]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+
+[node name="Model" type="MeshInstance3D" parent="Hips/ArmR/Hand" unique_id=319373919]
+mesh = ExtResource("6_odme2")
+
+[node name="WeaponSocket" type="Node3D" parent="Hips/ArmR/Hand" unique_id=259852543]
+transform = Transform3D(1, 0, 0, 0, 0.3428978, -0.9393727, 0, 0.9393727, 0.3428978, 0, 0, 0)
+
+[node name="Head" type="Node3D" parent="Hips" unique_id=215921388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
+
+[node name="Model" type="MeshInstance3D" parent="Hips/Head" unique_id=887839529]
+mesh = ExtResource("8_28i1n")
+
+[node name="Gills" type="Node3D" parent="Hips/Head" unique_id=730263629]
+
+[node name="GillL0" type="Node3D" parent="Hips/Head/Gills" unique_id=311894879]
+transform = Transform3D(0.5274096, -0.8395701, 0.13023451, 0.8150876, 0.5432512, 0.20127153, -0.23973164, -7.450581e-09, 0.97083914, 0.29, 0.4, -0.06)
+
+[node name="Model" type="MeshInstance3D" parent="Hips/Head/Gills/GillL0" unique_id=426642178]
+mesh = ExtResource("9_6y53b")
+
+[node name="GillL1" type="Node3D" parent="Hips/Head/Gills" unique_id=1849225838]
+transform = Transform3D(1.030921, -0.27994263, 0.2623625, 0.271295, 1.0637821, 0.06904276, -0.271295, 4.0978194e-09, 1.0660203, 0.355, 0.3, -0.06)
+
+[node name="Model" type="MeshInstance3D" parent="Hips/Head/Gills/GillL1" unique_id=2009995159]
+mesh = ExtResource("9_6y53b")
+
+[node name="GillL2" type="Node3D" parent="Hips/Head/Gills" unique_id=231965090]
+transform = Transform3D(0.8670044, 0.34432393, 0.17956714, -0.3371684, 0.8854044, -0.06983168, -0.19266765, 7.0780515e-09, 0.93025756, 0.345, 0.19, -0.05)
+
+[node name="Model" type="MeshInstance3D" parent="Hips/Head/Gills/GillL2" unique_id=525536184]
+mesh = ExtResource("9_6y53b")
+
+[node name="GillR0" type="Node3D" parent="Hips/Head/Gills" unique_id=1298754999]
+transform = Transform3D(-0.5274096, 0.8395701, 0.13023451, 0.8150876, 0.5432512, -0.20127153, -0.23973164, -7.450581e-09, -0.97083914, -0.29, 0.4, -0.06)
+
+[node name="Model" type="MeshInstance3D" parent="Hips/Head/Gills/GillR0" unique_id=1512712811]
+mesh = ExtResource("9_6y53b")
+
+[node name="GillR1" type="Node3D" parent="Hips/Head/Gills" unique_id=1106116558]
+transform = Transform3D(-1.030921, 0.27994263, 0.2623625, 0.271295, 1.0637821, -0.06904276, -0.271295, 4.0978194e-09, -1.0660203, -0.355, 0.3, -0.06)
+
+[node name="Model" type="MeshInstance3D" parent="Hips/Head/Gills/GillR1" unique_id=1485781369]
+mesh = ExtResource("9_6y53b")
+
+[node name="GillR2" type="Node3D" parent="Hips/Head/Gills" unique_id=1268466817]
+transform = Transform3D(-0.8670044, -0.34432393, 0.17956714, -0.3371684, 0.8854044, 0.06983168, -0.19266765, 7.0780515e-09, -0.93025756, -0.345, 0.19, -0.05)
+
+[node name="Model" type="MeshInstance3D" parent="Hips/Head/Gills/GillR2" unique_id=2072791325]
+mesh = ExtResource("9_6y53b")
+
+[node name="EyeL" type="Node3D" parent="Hips/Head" unique_id=1570356420]
+transform = Transform3D(0.9709589, 0.029027212, 0.23747912, 0, 0.9926125, -0.12132763, -0.23924655, 0.117804125, 0.96378595, 0.14572538, 0.2121839, 0.29488912)
+
+[node name="Ball" type="MeshInstance3D" parent="Hips/Head/EyeL" unique_id=1431499306]
+mesh = ExtResource("10_5rifm")
+
+[node name="Happy" type="MeshInstance3D" parent="Hips/Head/EyeL" unique_id=855870899]
+visible = false
+mesh = ExtResource("11_0jvpb")
+
+[node name="Wince" type="MeshInstance3D" parent="Hips/Head/EyeL" unique_id=1619157134]
+visible = false
+mesh = ExtResource("12_06ed7")
+
+[node name="EyeR" type="Node3D" parent="Hips/Head" unique_id=908894604]
+transform = Transform3D(0.9709589, -0.029027212, -0.23747912, 0, 0.9926125, -0.12132763, 0.23924655, 0.117804125, 0.96378595, -0.14572538, 0.2121839, 0.29488912)
+
+[node name="Ball" type="MeshInstance3D" parent="Hips/Head/EyeR" unique_id=170457145]
+mesh = ExtResource("10_5rifm")
+
+[node name="Happy" type="MeshInstance3D" parent="Hips/Head/EyeR" unique_id=716171386]
+visible = false
+mesh = ExtResource("11_0jvpb")
+
+[node name="Wince" type="MeshInstance3D" parent="Hips/Head/EyeR" unique_id=1409412476]
+visible = false
+mesh = ExtResource("13_2h6d5")
+
+[node name="Mouth" type="Node3D" parent="Hips/Head" unique_id=2056023008]
+
+[node name="Smile" type="MeshInstance3D" parent="Hips/Head/Mouth" unique_id=21928760]
+mesh = ExtResource("14_ygek8")
+
+[node name="Open" type="MeshInstance3D" parent="Hips/Head/Mouth" unique_id=728655645]
+visible = false
+mesh = ExtResource("15_ivn0o")
+
+[node name="HatSocket" type="Node3D" parent="Hips/Head" unique_id=794976915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47, 0.03)

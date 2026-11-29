@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/bubble.gdshader" id="1_ckhji"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ckhji")
+shader_parameter/tint = null
+shader_parameter/edge = null
+shader_parameter/base_alpha = null

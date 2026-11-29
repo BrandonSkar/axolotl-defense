@@ -1,0 +1,14 @@
+{
+  "name": "axolotl-defense-web",
+  "private": true,
+  "description": "Axolotl Defense, the web build served at brandonskar.com/axolotl.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "wrangler dev --var LOCAL:1",
+    "deploy": "node build.mjs && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.156.0"
+  }
+}

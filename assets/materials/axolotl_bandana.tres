@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Material" path="res://assets/materials/outline_teal.tres" id="1_b5qxh"]
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="2_vrkod"]
+
+[resource]
+render_priority = 0
+next_pass = ExtResource("1_b5qxh")
+shader = ExtResource("2_vrkod")
+shader_parameter/albedo = Color(0.34509805, 0.8392157, 0.7607843, 1)
+shader_parameter/use_vertex_color = false
+shader_parameter/shade_color = Color(0.55, 0.72, 0.84, 1)
+shader_parameter/shade_threshold = null
+shader_parameter/shade_softness = null
+shader_parameter/rim_color = null
+shader_parameter/rim_strength = null
+shader_parameter/rim_power = null
+shader_parameter/gloss = null
+shader_parameter/gloss_size = null

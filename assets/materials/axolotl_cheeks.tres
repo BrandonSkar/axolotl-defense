@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://shaders/toon.gdshader" id="1_l8775"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_l8775")
+shader_parameter/albedo = Color(1, 0.7529412, 0.83137256, 1)
+shader_parameter/use_vertex_color = true
+shader_parameter/shade_color = Color(0.7, 0.5, 0.7, 1)
+shader_parameter/shade_threshold = null
+shader_parameter/shade_softness = null
+shader_parameter/rim_color = null
+shader_parameter/rim_strength = null
+shader_parameter/rim_power = null
+shader_parameter/gloss = null
+shader_parameter/gloss_size = null

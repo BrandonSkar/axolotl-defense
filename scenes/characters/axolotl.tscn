@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/characters/axolotl.gd" id="1_hero"]
+[ext_resource type="PackedScene" path="res://scenes/characters/axolotl_model.tscn" id="2_model"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/blaster.tscn" id="3_blaster"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/rifle.tscn" id="4_rifle"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/grenade.tscn" id="5_grenade"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.28
+height = 1.0
+
+[node name="Axolotl" type="CharacterBody3D"]
+collision_layer = 2
+script = ExtResource("1_hero")
+weapon_loadout = Array[PackedScene]([ExtResource("3_blaster"), ExtResource("4_rifle")])
+grenade_scene = ExtResource("5_grenade")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Visual" parent="." instance=ExtResource("2_model")]

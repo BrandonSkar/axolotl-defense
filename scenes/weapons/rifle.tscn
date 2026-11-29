@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/weapons/weapon.gd" id="1_gwkgk"]
+[ext_resource type="PackedScene" path="res://scenes/weapons/bubble_bullet.tscn" id="2_pqxi0"]
+[ext_resource type="ArrayMesh" path="res://assets/models/weapons/rifle.res" id="3_s04ql"]
+[ext_resource type="ArrayMesh" path="res://assets/models/weapons/muzzle_flash.res" id="4_yjk07"]
+
+[node name="Rifle" type="Node3D" unique_id=848671550]
+script = ExtResource("1_gwkgk")
+display_name = "Bubble Rifle"
+bullet_scene = ExtResource("2_pqxi0")
+fire_interval = 0.3
+bullet_speed = 20.0
+bullet_range = 18.0
+damage = 3.0
+spread_degrees = 1.0
+recoil_strength = 1.4
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1237186569]
+mesh = ExtResource("3_s04ql")
+
+[node name="Muzzle" type="Marker3D" parent="." unique_id=1862896500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0.4)
+
+[node name="Flash" type="MeshInstance3D" parent="Muzzle" unique_id=1665635203]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.05)
+visible = false
+cast_shadow = 0
+mesh = ExtResource("4_yjk07")

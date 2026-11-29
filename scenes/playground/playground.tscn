@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/playground/playground.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/characters/axolotl.tscn" id="2_axolotl"]
+[ext_resource type="PackedScene" path="res://scenes/playground/target_dummy.tscn" id="3_dummy"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.55, 0.78, 0.95, 1)
+sky_horizon_color = Color(0.86, 0.94, 0.97, 1)
+ground_bottom_color = Color(0.62, 0.8, 0.72, 1)
+ground_horizon_color = Color(0.86, 0.94, 0.97, 1)
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 2
+ambient_light_color = Color(0.86, 0.84, 0.98, 1)
+ambient_light_energy = 0.32
+tonemap_mode = 0
+
+[node name="Playground" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.9, -0.55, 0)
+light_color = Color(1, 0.97, 0.93, 1)
+light_energy = 0.92
+shadow_enabled = true
+shadow_bias = 0.06
+shadow_normal_bias = 1.5
+directional_shadow_max_distance = 30.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+rotation = Vector3(-0.7, 0, 0)
+position = Vector3(0, 8, 9.5)
+fov = 32.0
+
+[node name="World" type="Node3D" parent="."]
+
+[node name="Axolotl" parent="World" node_paths=PackedStringArray("projectile_parent") instance=ExtResource("2_axolotl")]
+projectile_parent = NodePath("..")
+
+[node name="TargetDummy" parent="World" instance=ExtResource("3_dummy")]
+position = Vector3(3.5, 0, -2.5)
+
+[node name="TargetDummy2" parent="World" instance=ExtResource("3_dummy")]
+position = Vector3(4.5, 0, 1.0)
+
+[node name="TargetDummy3" parent="World" instance=ExtResource("3_dummy")]
+position = Vector3(-3.5, 0, 2.5)
+
+[node name="TargetDummy4" parent="World" instance=ExtResource("3_dummy")]
+position = Vector3(0.5, 0, -5.0)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Help" type="Label" parent="HUD"]
+offset_left = 16.0
+offset_top = 12.0
+offset_right = 760.0
+offset_bottom = 40.0
+theme_override_colors/font_color = Color(0.36, 0.2, 0.31, 1)
+theme_override_font_sizes/font_size = 17
+text = "WASD move  ·  Mouse aim  ·  LMB shoot  ·  G / Space bubble bomb  ·  Tab swap weapon  ·  C cheer  ·  Esc menu"
+
+[node name="WeaponLabel" type="Label" parent="HUD"]
+offset_left = 16.0
+offset_top = 38.0
+offset_right = 400.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(0.72, 0.32, 0.49, 1)
+theme_override_font_sizes/font_size = 17
+text = "Holding:"

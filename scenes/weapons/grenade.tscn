@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/weapons/grenade.gd" id="1_ob3kd"]
+[ext_resource type="ArrayMesh" path="res://assets/models/weapons/grenade.res" id="2_7o00q"]
+
+[node name="Grenade" type="Node3D" unique_id=873175891]
+script = ExtResource("1_ob3kd")
+
+[node name="Body" type="Node3D" parent="." unique_id=1632115842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, 0)
+
+[node name="Model" type="MeshInstance3D" parent="Body" unique_id=593379479]
+mesh = ExtResource("2_7o00q")
